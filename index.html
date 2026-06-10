@@ -1,126 +1,155 @@
-
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About My Family - Writing Exercise</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opinion Writing Task</title>
 
-<style>
-body{
-    font-family: Arial, sans-serif;
-    max-width: 900px;
-    margin: auto;
-    padding: 20px;
-    background:#f4f6f9;
-}
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 30px;
+            line-height: 1.6;
+        }
 
-.container{
-    background:white;
-    padding:25px;
-    border-radius:10px;
-    box-shadow:0 0 10px rgba(0,0,0,.1);
-}
+        .container {
+            max-width: 800px;
+            background: white;
+            padding: 25px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
 
-h1,h2{
-    color:#2c3e50;
-}
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
 
-textarea{
-    width:100%;
-    min-height:120px;
-    padding:10px;
-    margin-top:10px;
-}
+        h2 {
+            color: #34495e;
+        }
 
-input{
-    padding:8px;
-    margin:5px;
-}
+        textarea {
+            width: 100%;
+            height: 180px;
+            padding: 10px;
+            font-size: 16px;
+            margin-top: 10px;
+            resize: vertical;
+        }
 
-button{
-    background:#3498db;
-    color:white;
-    border:none;
-    padding:12px 20px;
-    border-radius:5px;
-    cursor:pointer;
-}
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin-top: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
 
-button:hover{
-    background:#2980b9;
-}
+        button:hover {
+            background-color: #2980b9;
+        }
 
-.correct{
-    color:green;
-    font-weight:bold;
-}
+        #feedback {
+            margin-top: 20px;
+            font-weight: bold;
+        }
 
-.wrong{
-    color:red;
-    font-weight:bold;
-}
-</style>
+        ul {
+            background-color: #eef5ff;
+            padding: 15px 30px;
+            border-radius: 8px;
+        }
+
+        .expressions {
+            background-color: #fff8dc;
+            padding: 15px;
+            border-radius: 8px;
+        }
+    </style>
 </head>
+
 <body>
 
 <div class="container">
 
-<hr>
+    <h1>BEGINNER OPINION WRITING TASK</h1>
 
-<h2>Part A: Fill in the blanks</h2>
+    <h2>Topic: My Favorite Subject at School</h2>
 
-<p>1. Kelly lives in
-<input id="q1"></p>
+    <p>
+        <strong>Instruction:</strong><br>
+        Write a short paragraph (5–7 sentences). Give your opinion and simple reasons.
+    </p>
 
-<p>2. Kelly's mother's name is
-<input id="q2"></p>
+    <h3>Task</h3>
+    <p>
+        Write your opinion about your favorite subject at school.
+        Explain why you like it. Give at least <strong>2 simple reasons</strong>.
+    </p>
 
-<p>3. Kelly's father works in a
-<input id="q3"></p>
+    <h3>Guiding Questions</h3>
+    <ul>
+        <li>What is your favorite subject?</li>
+        <li>Why do you like it?</li>
+        <li>Is it easy or interesting?</li>
+        <li>What do you do in that class?</li>
+        <li>How does it help you?</li>
+    </ul>
 
-<p>4. Kelly's sister loves listening to
-<input id="q4"></p>
+    <h3>Useful Expressions</h3>
 
-<p>5. Brandy is a pet
-<input id="q5"></p>
+    <div class="expressions">
+        <p>• I think...</p>
+        <p>• In my opinion...</p>
+        <p>• I like...</p>
+        <p>• Because...</p>
+        <p>• It is easy / interesting / fun / useful.</p>
+    </div>
 
-<button onclick="checkAnswers()">Check Answers</button>
+    <h3>Your Paragraph</h3>
 
-<p id="result"></p>
+    <textarea id="answer"
+        placeholder="Write your paragraph here..."></textarea>
 
-<hr>
+    <button onclick="checkWriting()">Check My Writing</button>
 
-<h2>Part B: Write About Your Family</h2>
-
-<p>Write 5–8 sentences about your family.</p>
-
-<textarea placeholder="My name is..."></textarea>
+    <div id="feedback"></div>
 
 </div>
 
 <script>
-function checkAnswers(){
+function checkWriting() {
+    let text = document.getElementById("answer").value.trim();
 
-let score = 0;
+    if (text === "") {
+        document.getElementById("feedback").innerHTML =
+            "Please write your paragraph first.";
+        return;
+    }
 
-const answers = {
-q1:"california",
-q2:"carmen",
-q3:"bank",
-q4:"music",
-q5:"dog"
-};
+    let sentences = text.split(/[.!?]+/).filter(
+        sentence => sentence.trim().length > 0
+    );
 
-for(let id in answers){
-let user = document.getElementById(id).value.trim().toLowerCase();
+    let count = sentences.length;
 
-if(user === answers[id]){
-score++;
-}
-}
-
-document.getElementById("result").innerHTML =
-"You got " + score + " out of 5 correct!";
+    if (count >= 5 && count <= 7) {
+        document.getElementById("feedback").innerHTML =
+            "✅ Great job! Your paragraph has " +
+            count +
+            " sentences.";
+    } else {
+        document.getElementById("feedback").innerHTML =
+            "⚠️ Your paragraph has " +
+            count +
+            " sentences. Please write 5–7 sentences.";
+    }
 }
 </script>
 
